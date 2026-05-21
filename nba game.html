@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NBA Arcade - 街機籃球</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <h1>🏀 NBA Arcade</h1>
+            <p>街機籃球對戰</p>
+        </header>
+
+        <div id="screens">
+            <!-- 開始選單 -->
+            <div id="menu-screen" class="screen active">
+                <div class="menu-buttons">
+                    <button class="btn btn-primary" onclick="showScreen('team-select')">🏀 開始遊戲</button>
+                    <button class="btn btn-secondary" onclick="showScreen('how-to-play')">📖 操作說明</button>
+                </div>
+                <div class="menu-bg">
+                    <div class="basketball">🏀</div>
+                </div>
+            </div>
+
+            <!-- 操作說明 -->
+            <div id="how-to-play" class="screen">
+                <h2>操作說明</h2>
+                <div class="controls">
+                    <div class="control-item">
+                        <span class="key">W A S D</span>
+                        <span>移動球員</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">空格鍵</span>
+                        <span>投籃 / 抄截</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">Shift</span>
+                        <span>傳球</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">F</span>
+                        <span>灌籃 (禁區內)</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">Enter</span>
+                        <span>暫停遊戲</span>
+                    </div>
+                </div>
+                <button class="btn btn-back" onclick="showScreen('menu-screen')">返回</button>
+            </div>
+
+            <!-- 球隊選擇 -->
+            <div id="team-select" class="screen">
+                <h2>選擇你的球隊</h2>
+                <div class="team-selection">
+                    <div class="team-column">
+                        <h3>你的球隊</h3>
+                        <div class="team-list" id="player-teams"></div>
+                    </div>
+                    <div class="vs">VS</div>
+                    <div class="team-column">
+                        <h3>對手球隊</h3>
+                        <div class="team-list" id="cpu-teams"></div>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-large" onclick="startGame()">🏀 開始對戰</button>
+                <button class="btn btn-back" onclick="showScreen('menu-screen')">返回</button>
+            </div>
+
+            <!-- 球員選擇 -->
+            <div id="player-select" class="screen">
+                <h2>選擇先發球員</h2>
+                <div class="player-roster" id="player-roster"></div>
+                <div class="selected-info">
+                    <span>已選擇: <span id="selected-count">0</span>/5</span>
+                </div>
+                <button class="btn btn-primary btn-large" id="confirm-players" onclick="confirmPlayers()" disabled>確認選擇</button>
+                <button class="btn btn-back" onclick="showScreen('team-select')">返回</button>
+            </div>
+
+            <!-- 遊戲畫面 -->
+            <div id="game-screen" class="screen">
+                <div id="game-ui">
+                    <div class="scoreboard">
+                        <div class="team-score" id="home-team">
+                            <span class="team-name">Home</span>
+                            <span class="score" id="home-score">0</span>
+                        </div>
+                        <div class="game-info">
+                            <span id="quarter">Q1</span>
+                            <span id="game-time">12:00</span>
+                        </div>
+                        <div class="team-score" id="away-team">
+                            <span class="score" id="away-score">0</span>
+                            <span class="team-name">Away</span>
+                        </div>
+                    </div>
+                    <div class="player-stats">
+                        <span id="current-player">🏀 Player: LeBron James</span>
+                        <span id="player-rating">⭐ Rating: 97</span>
+                    </div>
+                </div>
+                <canvas id="game-canvas" width="1200" height="700"></canvas>
+                <div id="game-overlay" class="hidden">
+                    <div class="overlay-content">
+                        <h2 id="overlay-title">暫停</h2>
+                        <p id="overlay-message"></p>
+                        <button class="btn btn-primary" onclick="resumeGame()">繼續遊戲</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 遊戲結束 -->
+            <div id="game-over" class="screen">
+                <h2 id="winner-text">🏆 獲勝!</h2>
+                <div class="final-score">
+                    <span id="final-home">0</span> - <span id="final-away">0</span>
+                </div>
+                <div class="stats-summary" id="stats-summary"></div>
+                <button class="btn btn-primary" onclick="restartGame()">再來一場</button>
+                <button class="btn btn-back" onclick="showScreen('menu-screen')">返回主選單</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/players.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
